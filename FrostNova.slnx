@@ -4,7 +4,7 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="FrostNova.vcxproj">
+  <Project Path="FrostNova.vcxproj" Id="07f56e29-7574-4488-982e-f9a2c625c666">
     <Deploy />
   </Project>
 </Solution>

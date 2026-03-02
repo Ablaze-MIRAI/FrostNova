@@ -182,6 +182,18 @@
     <None Include="packages.config" />
     <None Include="vcpkg.json" />
   </ItemGroup>
+  <ItemGroup>
+	<Content Include="vcpkg_installed\x64-windows\x64-windows\bin\Scintilla.dll">
+	  <Link>Scintilla.dll</Link>
+	  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <DeploymentContent>true</DeploymentContent>
+	</Content>
+	<Content Include="vcpkg_installed\x64-windows\x64-windows\bin\Lexilla.dll">
+	  <Link>Lexilla.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  <DeploymentContent>true</DeploymentContent>
+    </Content>
+  </ItemGroup>
   <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
     <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
   </PropertyGroup>
