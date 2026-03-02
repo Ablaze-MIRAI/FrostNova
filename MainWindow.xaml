@@ -21,7 +21,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TabView Grid.Row="0" IsAddTabButtonVisible="True" VerticalAlignment="Top">
+        <TabView Grid.Row="0" IsAddTabButtonVisible="True" VerticalAlignment="Top" SelectionChanged="TabView_SelectionChanged" AddTabButtonClick="TabView_AddTabButtonClick" TabCloseRequested="TabView_TabCloseRequested">
             <TabView.TabItems>
                 <TabViewItem Header="Untitled.cpp" IsClosable="True">
                     <TabViewItem.IconSource>
@@ -87,7 +87,6 @@
                         <AppBarButton.Flyout>
                             <MenuFlyout>
                                 <MenuFlyoutSubItem Text="Encoding">
-                                    <!-- Unicode -->
                                     <MenuFlyoutSubItem Text="Unicode (recommended)">
                                         <MenuFlyoutItem Text="UTF-8" Click="EncodingItem_Click" Tag="utf-8"/>
                                         <MenuFlyoutItem Text="UTF-8 BOM付き" Click="EncodingItem_Click" Tag="utf-8-bom"/>

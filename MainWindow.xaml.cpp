@@ -46,11 +46,18 @@ namespace winrt::FrostNova::implementation {
 	}
 
 	MainWindow::MainWindow() {
+		OutputDebugString(L"=================================\n");
+		OutputDebugString(L"[MainWindow] Initializing...\n");
 		InitializeComponent();
 
 		HMODULE hScintilla = LoadLibrary(L"Scintilla.dll");
 		HMODULE hLexilla = LoadLibrary(L"Lexilla.dll");
-		if (!hScintilla || !hLexilla) return;
+		if (!hScintilla || !hLexilla) {
+			OutputDebugString(L"[FATAL] Failed to Load Dynamic Libraries :(\n");
+			return;
+		};
+
+		OutputDebugString(L"[MainWindow] Dynamic libraries are loaded.\n");
 
 		g_createLexer = reinterpret_cast<void* (*)(const char*)>(GetProcAddress(hLexilla, "CreateLexer"));
 
@@ -123,11 +130,38 @@ namespace winrt::FrostNova::implementation {
 		}
 	}
 
-	void MainWindow::SaveButton_Click(IInspectable const&, RoutedEventArgs const&) {}
-	void MainWindow::OpenButton_Click(IInspectable const&, RoutedEventArgs const&) {}
-	void MainWindow::LanguageItem_Click(IInspectable const&, RoutedEventArgs const&) {}
-	void MainWindow::LineEndingItem_Click(IInspectable const&, RoutedEventArgs const&) {}
-	void MainWindow::EncodingItem_Click(IInspectable const&, RoutedEventArgs const&) {}
+	void MainWindow::TabView_SelectionChanged(winrt::Windows::Foundation::IInspectable const& sender, winrt::Microsoft::UI::Xaml::Controls::SelectionChangedEventArgs const& e) {
+		OutputDebugString(L"[MainWindow] TabView_SelectionChanged\n");
+	}
+
+	void MainWindow::TabView_AddTabButtonClick(winrt::Microsoft::UI::Xaml::Controls::TabView const& sender, winrt::Windows::Foundation::IInspectable const& e) {
+		OutputDebugString(L"[MainWindow] TabView_AddTabButtonClick\n");
+	}
+
+	void MainWindow::TabView_TabCloseRequested(winrt::Microsoft::UI::Xaml::Controls::TabView const& sender, winrt::Microsoft::UI::Xaml::Controls::TabViewTabCloseRequestedEventArgs const& e) {
+		OutputDebugString(L"[MainWindow] TabView_TabCloseRequested\n");
+	}
+
+	void MainWindow::SaveButton_Click(winrt::Windows::Foundation::IInspectable const& sender, winrt::Microsoft::UI::Xaml::RoutedEventArgs const& args) {
+		OutputDebugString(L"[MainWindow] SaveButton_Click\n");
+	}
+
+	void MainWindow::OpenButton_Click(winrt::Windows::Foundation::IInspectable const& sender, winrt::Microsoft::UI::Xaml::RoutedEventArgs const& args) {
+		OutputDebugString(L"[MainWindow] OpenButton_Click\n");
+	}
+	
+	void MainWindow::LanguageItem_Click(winrt::Windows::Foundation::IInspectable const& sender, winrt::Microsoft::UI::Xaml::RoutedEventArgs const& args) {
+		OutputDebugString(L"[MainWindow] LanguageItem_Click\n");
+	}
+
+	void MainWindow::LineEndingItem_Click(winrt::Windows::Foundation::IInspectable const& sender, winrt::Microsoft::UI::Xaml::RoutedEventArgs const& args) {
+		OutputDebugString(L"[MainWindow] LineEndingItem_Click\n");
+	}
+	
+	void MainWindow::EncodingItem_Click(winrt::Windows::Foundation::IInspectable const& sender, winrt::Microsoft::UI::Xaml::RoutedEventArgs const& args) {
+		OutputDebugString(L"[MainWindow] EncodingItem_Click\n");
+	}
+	
 
 	void MainWindow::UpdateStatusLabel() {
 		// StatusButton().Label(m_currentEncoding + L"/" + m_currentLineEnding);
