@@ -86,9 +86,47 @@
                         </AppBarButton.Icon>
                         <AppBarButton.Flyout>
                             <MenuFlyout>
-                                <MenuFlyoutItem Text="C++" Click="LanguageItem_Click" Tag="cpp"/>
-                                <MenuFlyoutItem Text="Python" Click="LanguageItem_Click" Tag="python"/>
-                                <MenuFlyoutItem Text="JSON" Click="LanguageItem_Click" Tag="json"/>
+                                <MenuFlyoutSubItem Text="Encoding">
+                                    <!-- Unicode -->
+                                    <MenuFlyoutSubItem Text="Unicode (recommended)">
+                                        <MenuFlyoutItem Text="UTF-8" Click="EncodingItem_Click" Tag="utf-8"/>
+                                        <MenuFlyoutItem Text="UTF-8 BOM付き" Click="EncodingItem_Click" Tag="utf-8-bom"/>
+                                        <MenuFlyoutItem Text="UTF-16 LE" Click="EncodingItem_Click" Tag="utf-16-le"/>
+                                        <MenuFlyoutItem Text="UTF-16 BE" Click="EncodingItem_Click" Tag="utf-16-be"/>
+                                    </MenuFlyoutSubItem>
+
+                                    <MenuFlyoutSubItem Text="ASCII / Europe">
+                                        <MenuFlyoutItem Text="ASCII" Click="EncodingItem_Click" Tag="ascii"/>
+                                        <MenuFlyoutItem Text="ISO-8859-1 (Latin-1)" Click="EncodingItem_Click" Tag="iso-8859-1"/>
+                                        <MenuFlyoutItem Text="Windows-1252" Click="EncodingItem_Click" Tag="windows-1252"/>
+                                    </MenuFlyoutSubItem>
+
+                                    <MenuFlyoutSubItem Text="Chinese">
+                                        <MenuFlyoutItem Text="GB2312" Click="EncodingItem_Click" Tag="gb2312"/>
+                                        <MenuFlyoutItem Text="GBK" Click="EncodingItem_Click" Tag="gbk"/>
+                                        <MenuFlyoutItem Text="GB18030" Click="EncodingItem_Click" Tag="gb18030"/>
+                                        <MenuFlyoutItem Text="Big5 (繁体字)" Click="EncodingItem_Click" Tag="big5"/>
+                                    </MenuFlyoutSubItem>
+
+                                    <MenuFlyoutSubItem Text="Japanese">
+                                        <MenuFlyoutItem Text="Shift-JIS" Click="EncodingItem_Click" Tag="shift-jis"/>
+                                        <MenuFlyoutItem Text="EUC-JP" Click="EncodingItem_Click" Tag="euc-jp"/>
+                                        <MenuFlyoutItem Text="ISO-2022-JP (JIS)" Click="EncodingItem_Click" Tag="iso-2022-jp"/>
+                                    </MenuFlyoutSubItem>
+
+                                    <MenuFlyoutSubItem Text="Korean">
+                                        <MenuFlyoutItem Text="EUC-KR" Click="EncodingItem_Click" Tag="euc-kr"/>
+                                        <MenuFlyoutItem Text="Windows-949" Click="EncodingItem_Click" Tag="windows-949"/>
+                                    </MenuFlyoutSubItem>
+                                </MenuFlyoutSubItem>
+
+                                <MenuFlyoutSeparator/>
+
+                                <MenuFlyoutSubItem Text="Newline">
+                                    <MenuFlyoutItem Text="CRLF (Windows)" Click="LineEndingItem_Click" Tag="CRLF"/>
+                                    <MenuFlyoutItem Text="LF (Unix/macOS)" Click="LineEndingItem_Click" Tag="LF"/>
+                                    <MenuFlyoutItem Text="CR (Old Mac)" Click="LineEndingItem_Click" Tag="CR"/>
+                                </MenuFlyoutSubItem>
                             </MenuFlyout>
                         </AppBarButton.Flyout>
                     </AppBarButton>

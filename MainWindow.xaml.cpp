@@ -126,4 +126,10 @@ namespace winrt::FrostNova::implementation {
 	void MainWindow::SaveButton_Click(IInspectable const&, RoutedEventArgs const&) {}
 	void MainWindow::OpenButton_Click(IInspectable const&, RoutedEventArgs const&) {}
 	void MainWindow::LanguageItem_Click(IInspectable const&, RoutedEventArgs const&) {}
+	void MainWindow::LineEndingItem_Click(IInspectable const&, RoutedEventArgs const&) {}
+	void MainWindow::EncodingItem_Click(IInspectable const&, RoutedEventArgs const&) {}
+
+	void MainWindow::UpdateStatusLabel() {
+		// StatusButton().Label(m_currentEncoding + L"/" + m_currentLineEnding);
+	}
 }

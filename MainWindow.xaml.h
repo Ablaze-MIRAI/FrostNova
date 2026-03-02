@@ -10,9 +10,14 @@ namespace winrt::FrostNova::implementation {
 		void SaveButton_Click(winrt::Windows::Foundation::IInspectable const& sender, winrt::Microsoft::UI::Xaml::RoutedEventArgs const& args);
 		void OpenButton_Click(winrt::Windows::Foundation::IInspectable const& sender, winrt::Microsoft::UI::Xaml::RoutedEventArgs const& args);
 		void LanguageItem_Click(winrt::Windows::Foundation::IInspectable const& sender, winrt::Microsoft::UI::Xaml::RoutedEventArgs const& args);
-
+		void LineEndingItem_Click(winrt::Windows::Foundation::IInspectable const& sender, winrt::Microsoft::UI::Xaml::RoutedEventArgs const& e);
+		void EncodingItem_Click(winrt::Windows::Foundation::IInspectable const& sender, winrt::Microsoft::UI::Xaml::RoutedEventArgs const& e);
+		
 	private:
 		HWND m_scintillaHwnd{ nullptr };
+		winrt::hstring m_currentLineEnding{ L"CRLF" };
+		winrt::hstring m_currentEncoding{ L"UTF-8" };
+		void UpdateStatusLabel();
 	};
 }
 
