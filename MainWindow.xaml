@@ -14,6 +14,101 @@
     </Window.SystemBackdrop>
 
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
+        <TabView Grid.Row="0" IsAddTabButtonVisible="True" VerticalAlignment="Top">
+            <TabView.TabItems>
+                <TabViewItem Header="Untitled.cpp" IsClosable="True">
+                    <TabViewItem.IconSource>
+                        <SymbolIconSource Symbol="Document" />
+                    </TabViewItem.IconSource>
+                </TabViewItem>
+                <TabViewItem Header="Main.py" IsClosable="True">
+                    <TabViewItem.IconSource>
+                        <SymbolIconSource Symbol="Document" />
+                    </TabViewItem.IconSource>
+                </TabViewItem>
+            </TabView.TabItems>
+        </TabView>
+
+        <Border Grid.Row="1" 
+    Background="#f9f9f9" 
+    BorderBrush="#e5e5e5" 
+    BorderThickness="0,0,0,1">
+            <Grid Height="48">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <CommandBar
+                Grid.Column="0"
+                HorizontalAlignment="Left"
+                HorizontalContentAlignment="Left"
+                DefaultLabelPosition="Right"
+                Background="Transparent"
+                VerticalAlignment="Center"
+                BorderThickness="0">
+                    <AppBarButton Icon="Folder" FontFamily="Cascadia Code, Consolas" Label="C:\Users\nexryai\Downloads\MainWindow.xaml" Click="SaveButton_Click" />
+
+                </CommandBar>
+
+
+                <CommandBar
+                Grid.Column="1"
+                DefaultLabelPosition="Right"
+                Background="Transparent"
+                VerticalAlignment="Center"
+                BorderThickness="0">
+                    <AppBarButton Icon="Save" Label="Save" Click="SaveButton_Click" />
+                    <AppBarButton Icon="OpenFile" Label="Open" Click="OpenButton_Click"/>
+                    <AppBarSeparator/>
+                    <AppBarButton Label="C++">
+                        <AppBarButton.Icon>
+                            <FontIcon Glyph="&#xE943;" />
+                        </AppBarButton.Icon>
+                        <AppBarButton.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem Text="C++" Click="LanguageItem_Click" Tag="cpp"/>
+                                <MenuFlyoutItem Text="Python" Click="LanguageItem_Click" Tag="python"/>
+                                <MenuFlyoutItem Text="JSON" Click="LanguageItem_Click" Tag="json"/>
+                            </MenuFlyout>
+                        </AppBarButton.Flyout>
+                    </AppBarButton>
+                    <AppBarButton Label="UTF-8/CRLF">
+                        <AppBarButton.Icon>
+                            <FontIcon Glyph="&#xF2B7;" />
+                        </AppBarButton.Icon>
+                        <AppBarButton.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem Text="C++" Click="LanguageItem_Click" Tag="cpp"/>
+                                <MenuFlyoutItem Text="Python" Click="LanguageItem_Click" Tag="python"/>
+                                <MenuFlyoutItem Text="JSON" Click="LanguageItem_Click" Tag="json"/>
+                            </MenuFlyout>
+                        </AppBarButton.Flyout>
+                    </AppBarButton>
+                </CommandBar>
+            </Grid>
+        </Border>
+
+        <Grid x:Name="ScintillaHost" Grid.Row="2" Margin="0,0,0,0" SizeChanged="ScintillaHost_SizeChanged" />
+        <Border Grid.Row="3" 
+        Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" 
+        BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}" 
+        BorderThickness="0,1,0,0">
+            <Grid Height="28" Margin="12,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="CharCountTextBlock" 
+                       Text="Characters: 0 (0 KB)" 
+                       FontSize="12" 
+                       Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
     </Grid>
 </Window>
